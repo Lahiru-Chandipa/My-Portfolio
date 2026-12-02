@@ -1,0 +1,55 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >> endobj
+4 0 obj << /Length 1656 >>
+stream
+BT
+/F1 11 Tf
+50 760 Td
+15 TL
+/F2 16 Tf (Lahiru Chandipa Senadeera) Tj /F1 10 Tf T*
+(AI Undergraduate | Full-Stack Developer) Tj T*
+( ) Tj T*
+(Note: Starter CV template - replace public/cv/Lahiru-Chandipa-Senadeera-CV.pdf with your final resume.) Tj T*
+( ) Tj T*
+(EDUCATION) Tj T*
+(- Sri Lanka Institute of Information Technology \\(SLIIT\\) - Artificial Intelligence Specialization) Tj T*
+(- CINEC Campus - Higher National Diploma in Software Engineering) Tj T*
+(- ESOFT - Diploma in Information Technology) Tj T*
+(- ESOFT - Diploma in English) Tj T*
+(- G.C.E. Advanced Level - Mathematics Stream) Tj T*
+(- Sri Dharmaloka College, Kelaniya - G.C.E. Ordinary Level) Tj T*
+( ) Tj T*
+(TECHNICAL SKILLS) Tj T*
+(- Frontend: React.js, Vite, JavaScript, TypeScript, Tailwind CSS, HTML, CSS) Tj T*
+(- Backend: Node.js, Express.js, REST APIs, JWT Authentication) Tj T*
+(- Database: PostgreSQL, MongoDB, Supabase) Tj T*
+(- Programming & AI: Python, Machine Learning, Artificial Intelligence) Tj T*
+(- Tools: Git, GitHub, Docker, VS Code, Postman) Tj T*
+( ) Tj T*
+(FEATURED PROJECTS) Tj T*
+(- BOQ Planner: Web-based Bill of Quantities planning platform for construction estimation.) Tj T*
+(- PriceWise SL: Sri Lankan product price comparison platform across retailers.) Tj T*
+(- F1 Live Dashboard: Formula 1 dashboard for live race info, driver stats, timing and history.) Tj T*
+(- FoodSave: Surplus food listing platform connecting providers with recipients.) Tj T*
+(- RemoteDeck: Remote computer control platform with a modern application architecture.) Tj T*
+(- Smart Healthcare Appointment System: Healthcare appointment and medical assistance platform.) Tj T*
+ET
+endstream
+endobj
+5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
+6 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >> endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000001959 00000 n 
+0000002029 00000 n 
+trailer << /Size 7 /Root 1 0 R >>
+startxref
+2104
+%%EOF
