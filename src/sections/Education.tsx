@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion';
-import { GraduationCap } from 'lucide-react';
+import { Calendar, GraduationCap } from 'lucide-react';
 import { educationHistory } from '../data/education';
 import { SectionHeading } from '../components/SectionHeading';
 
@@ -9,7 +9,7 @@ export function Education() {
   return (
     <section
       id="education"
-      className="border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)]/45 py-20 sm:py-24"
+      className="border-b border-slate-800/80 bg-panel/45 py-20 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
@@ -19,10 +19,9 @@ export function Education() {
         />
 
         <div className="relative mx-auto max-w-4xl">
-          {/* Vertical timeline spine */}
           <div
             aria-hidden="true"
-            className="absolute bottom-2 left-4 top-2 w-px bg-[var(--border-strong)] sm:left-6"
+            className="absolute bottom-4 left-4 top-5 w-px bg-slate-700/80 sm:left-5"
           />
 
           <ol className="space-y-6">
@@ -39,35 +38,33 @@ export function Education() {
                 }}
                 className="relative pl-12 sm:pl-16"
               >
-                {/* Node icon */}
                 <span
                   aria-hidden="true"
-                  className="absolute left-0 top-5 flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--accent-primary)] shadow-sm sm:left-2"
+                  className="absolute left-0 top-5 flex h-9 w-9 items-center justify-center rounded-full border border-slate-600 bg-card text-sky-400 shadow-sm sm:left-0.5"
                 >
                   <GraduationCap className="h-4 w-4" />
                 </span>
 
-                <div className="surface-card rounded-2xl p-5 sm:p-6">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="rounded-md bg-[var(--accent-soft)] px-2.5 py-1 font-mono text-[11px] font-medium text-[var(--accent-primary)]">
+                <div className="rounded-2xl border border-slate-800/80 bg-card p-5 transition-colors hover:border-slate-700 sm:p-6">
+                  <div className="flex flex-wrap items-center justify-between gap-2.5">
+                    <span className="rounded-md border border-slate-700 bg-panel px-3 py-1 font-mono text-xs font-medium text-slate-300">
                       {item.level}
                     </span>
-                    {item.period && (
-                      <span className="font-mono text-xs text-[var(--text-muted)]">
-                        {item.period}
-                      </span>
-                    )}
+                    <span className="inline-flex items-center gap-1.5 rounded-md bg-sky-400 px-3.5 py-1 font-mono text-xs font-bold text-slate-950 shadow-sm">
+                      <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>{item.period}</span>
+                    </span>
                   </div>
 
-                  <h3 className="mt-3 text-base font-semibold text-[var(--text-primary)] sm:text-lg">
+                  <h3 className="mt-3.5 text-lg font-semibold text-slate-100 sm:text-xl">
                     {item.institution}
                   </h3>
-                  <p className="mt-1 text-sm font-medium text-[var(--text-secondary)]">
+                  <p className="mt-1 text-sm font-medium text-slate-300 sm:text-base">
                     {item.program}
                   </p>
                   {item.focus && (
-                    <p className="mt-1.5 text-xs text-[var(--text-muted)] sm:text-sm">
-                      Specialization: <span className="text-[var(--text-secondary)]">{item.focus}</span>
+                    <p className="mt-1.5 text-sm text-slate-400">
+                      Specialization: <span className="text-slate-200">{item.focus}</span>
                     </p>
                   )}
                 </div>
