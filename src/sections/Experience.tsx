@@ -4,7 +4,6 @@ import {
   Award,
   Briefcase,
   ExternalLink,
-  FolderPlus,
   Medal,
   Trophy,
   type LucideIcon,
@@ -27,7 +26,6 @@ const categoryIconMap: Record<ExperienceCategory, LucideIcon> = {
 export function Experience() {
   const prefersReducedMotion = useReducedMotion();
 
-  // Hide empty or incomplete entries automatically
   const populatedEntries = useMemo(
     () =>
       experienceEntries.filter(
@@ -52,12 +50,12 @@ export function Experience() {
   }, [populatedEntries, selectedCategory]);
 
   return (
-    <section id="experience" className="border-b border-[var(--border-subtle)] py-20 sm:py-24">
+    <section id="experience" className="border-b border-slate-800/80 py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Experience & Achievements"
           title="Milestones, roles & credentials"
-          description="Structured to showcase industry experience, academic achievements, certifications, and technical competitions as they are added."
+          description="Work experience, academic milestones, certifications, and competition records."
         />
 
         {populatedEntries.length > 0 ? (
@@ -73,10 +71,10 @@ export function Experience() {
                   role="tab"
                   aria-selected={selectedCategory === 'All'}
                   onClick={() => setSelectedCategory('All')}
-                  className={`rounded-xl px-3.5 py-2 text-xs font-medium transition-colors cursor-pointer ${
+                  className={`rounded-md px-4 py-2 text-sm font-medium transition-colors cursor-pointer ${
                     selectedCategory === 'All'
-                      ? 'bg-[var(--accent-primary)] text-slate-950 font-semibold'
-                      : 'border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                      ? 'bg-sky-400 text-slate-950 font-semibold'
+                      : 'border border-slate-800 bg-card text-slate-300 hover:text-white'
                   }`}
                 >
                   All
@@ -88,10 +86,10 @@ export function Experience() {
                     role="tab"
                     aria-selected={selectedCategory === category}
                     onClick={() => setSelectedCategory(category)}
-                    className={`rounded-xl px-3.5 py-2 text-xs font-medium transition-colors cursor-pointer ${
+                    className={`rounded-md px-4 py-2 text-sm font-medium transition-colors cursor-pointer ${
                       selectedCategory === category
-                        ? 'bg-[var(--accent-primary)] text-slate-950 font-semibold'
-                        : 'border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                        ? 'bg-sky-400 text-slate-950 font-semibold'
+                        : 'border border-slate-800 bg-card text-slate-300 hover:text-white'
                     }`}
                   >
                     {category}
@@ -110,46 +108,46 @@ export function Experience() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: '-50px' }}
                     transition={{ duration: 0.4, delay: index * 0.05 }}
-                    className="surface-card rounded-2xl p-6"
+                    className="rounded-2xl border border-slate-800/80 bg-card p-6 transition-colors hover:border-slate-700"
                   >
                     <div className="flex items-start justify-between gap-3">
-                      <div className="flex items-center gap-3">
-                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent-primary)]">
+                      <div className="flex items-center gap-3.5">
+                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-sky-400/20 bg-sky-400/15 text-sky-400">
                           <Icon className="h-5 w-5" aria-hidden="true" />
                         </div>
                         <div>
-                          <span className="font-mono text-[11px] text-[var(--accent-primary)]">
+                          <span className="font-mono text-xs text-sky-400">
                             {entry.category}
                           </span>
-                          <h3 className="text-base font-semibold text-[var(--text-primary)]">
+                          <h3 className="text-lg font-semibold text-slate-100">
                             {entry.title}
                           </h3>
                         </div>
                       </div>
                       {entry.period && (
-                        <span className="font-mono text-xs text-[var(--text-muted)]">
+                        <span className="font-mono text-xs text-slate-400">
                           {entry.period}
                         </span>
                       )}
                     </div>
 
-                    <p className="mt-3 text-sm font-medium text-[var(--text-secondary)]">
+                    <p className="mt-3 text-base font-medium text-slate-200">
                       {entry.organization}
                       {entry.location ? ` · ${entry.location}` : ''}
                     </p>
 
                     {entry.description && (
-                      <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+                      <p className="mt-2.5 text-sm leading-relaxed text-slate-300 sm:text-base">
                         {entry.description}
                       </p>
                     )}
 
                     {entry.highlights && entry.highlights.length > 0 && (
-                      <ul className="mt-3 space-y-1.5 text-xs text-[var(--text-muted)]">
+                      <ul className="mt-3 space-y-1.5 text-sm text-slate-400">
                         {entry.highlights.map((h) => (
                           <li key={h} className="flex items-start gap-2">
                             <span
-                              className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent-primary)]"
+                              className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-400"
                               aria-hidden="true"
                             />
                             <span>{h}</span>
@@ -163,10 +161,10 @@ export function Experience() {
                         href={entry.credentialUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-primary)] hover:underline"
+                        className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-sky-400 hover:underline"
                       >
                         <span>View Credential</span>
-                        <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                        <ExternalLink className="h-4 w-4" aria-hidden="true" />
                       </a>
                     )}
                   </motion.article>
@@ -180,37 +178,28 @@ export function Experience() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-50px' }}
             transition={{ duration: 0.45 }}
-            className="surface-card rounded-2xl p-6 sm:p-8"
+            className="rounded-2xl border border-slate-800/80 bg-card p-6 sm:p-8"
           >
-            <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-              <div className="max-w-2xl">
-                <div className="inline-flex items-center gap-2 rounded-lg bg-[var(--accent-soft)] px-3 py-1 font-mono text-xs text-[var(--accent-primary)]">
-                  <FolderPlus className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Verified Records Ready</span>
-                </div>
-                <h3 className="mt-4 text-lg font-semibold text-[var(--text-primary)]">
-                  No experience or achievement entries published yet
+            <div className="grid items-center gap-6 lg:grid-cols-12">
+              <div className="lg:col-span-7">
+                <h3 className="text-xl font-semibold text-slate-100">
+                  Currently focused on academic studies &amp; software projects
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
-                  This section is pre-configured to display verified work experience, academic
-                  honors, certifications, and technical competitions without placeholder inflation.
-                  Add entries in{' '}
-                  <code className="rounded bg-[var(--code-bg)] px-1.5 py-0.5 font-mono text-xs text-[var(--text-primary)]">
-                    src/data/experience.ts
-                  </code>{' '}
-                  and empty categories stay automatically hidden.
+                <p className="mt-2.5 text-sm leading-relaxed text-slate-300 sm:text-base">
+                  Focused on building scalable full-stack software and AI/ML systems. Roles,
+                  certifications, and competition milestones will appear here as they are added.
                 </p>
               </div>
 
-              <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:w-[380px] lg:grid-cols-2">
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:col-span-5">
                 {experienceCategories.map((category) => {
                   const Icon = categoryIconMap[category];
                   return (
                     <div
                       key={category}
-                      className="flex items-center gap-2 rounded-xl border border-dashed border-[var(--border-subtle)] bg-[var(--bg-secondary)]/60 px-3 py-2.5 text-xs text-[var(--text-muted)]"
+                      className="flex items-center gap-2.5 rounded-xl border border-slate-800 bg-panel/70 px-3.5 py-2.5 text-sm text-slate-300"
                     >
-                      <Icon className="h-3.5 w-3.5 shrink-0 text-[var(--accent-primary)]" aria-hidden="true" />
+                      <Icon className="h-4 w-4 shrink-0 text-sky-400" aria-hidden="true" />
                       <span className="truncate">{category}</span>
                     </div>
                   );
