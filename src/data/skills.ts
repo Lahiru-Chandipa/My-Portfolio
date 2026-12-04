@@ -35,10 +35,13 @@ export const skillCategories: SkillCategory[] = [
   {
     id: 'backend',
     title: 'Backend',
-    subtitle: 'Server-side logic, API design, and access control',
+    subtitle: 'Server-side logic, APIs, and enterprise frameworks',
     items: [
       { name: 'Node.js' },
       { name: 'Express.js' },
+      { name: 'Java' },
+      { name: 'Spring Boot' },
+      { name: 'C#' },
       { name: 'REST APIs' },
       { name: 'JWT Authentication' },
     ],
@@ -49,6 +52,7 @@ export const skillCategories: SkillCategory[] = [
     subtitle: 'Relational, document, and managed data platforms',
     items: [
       { name: 'PostgreSQL' },
+      { name: 'MySQL' },
       { name: 'MongoDB' },
       { name: 'Supabase' },
     ],
@@ -56,22 +60,27 @@ export const skillCategories: SkillCategory[] = [
   {
     id: 'ai',
     title: 'Programming & AI',
-    subtitle: 'Core AI study, modeling concepts, and Python tooling',
+    subtitle: 'AI concepts, data analysis, and notebook workflows',
     items: [
       { name: 'Python' },
       { name: 'Machine Learning' },
       { name: 'Artificial Intelligence' },
+      { name: 'Pandas' },
+      { name: 'Scikit-learn' },
+      { name: 'Jupyter Notebook' },
+      { name: 'Google Colab' },
     ],
   },
   {
     id: 'tools',
     title: 'Tools',
-    subtitle: 'Version control, containerization, and API workflows',
+    subtitle: 'IDEs, design collaboration, and API testing workflows',
     items: [
       { name: 'Git' },
       { name: 'GitHub' },
-      { name: 'Docker' },
       { name: 'VS Code' },
+      { name: 'IntelliJ IDEA' },
+      { name: 'Figma' },
       { name: 'Postman' },
     ],
   },
