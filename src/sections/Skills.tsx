@@ -15,10 +15,21 @@ export function Skills() {
           description="Organized across frontend interfaces, backend services, databases, AI fundamentals, and everyday engineering tooling."
         />
 
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {skillCategories.map((category, index) => (
-            <SkillCard key={category.id} category={category} index={index} />
-          ))}
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-6">
+          {skillCategories.map((category, index) => {
+            const spanClass =
+              index < 3
+                ? 'lg:col-span-2'
+                : 'lg:col-span-3';
+            return (
+              <SkillCard
+                key={category.id}
+                category={category}
+                index={index}
+                className={spanClass}
+              />
+            );
+          })}
         </div>
       </div>
     </section>
