@@ -42,8 +42,10 @@ export function ScrollToTopButton() {
           initial={prefersReducedMotion ? false : { opacity: 0, y: 12, scale: 0.92 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={prefersReducedMotion ? undefined : { opacity: 0, y: 12, scale: 0.92 }}
+          whileHover={prefersReducedMotion ? undefined : { y: -3, scale: 1.05 }}
+          whileTap={prefersReducedMotion ? undefined : { scale: 0.94 }}
           transition={{ duration: 0.2 }}
-          className="fixed bottom-6 right-6 z-40 inline-flex h-12 w-12 items-center justify-center rounded-full bg-sky-400 text-slate-950 shadow-lg shadow-sky-500/20 transition-colors hover:bg-sky-300 cursor-pointer"
+          className="fixed bottom-6 right-6 z-40 inline-flex h-12 w-12 items-center justify-center rounded-full bg-sky-400 text-slate-950 shadow-lg shadow-sky-500/25 transition-colors hover:bg-sky-300 cursor-pointer"
         >
           <ArrowUp className="h-5 w-5" aria-hidden="true" />
         </motion.button>
