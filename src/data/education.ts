@@ -24,8 +24,8 @@ export const educationHistory: EducationItem[] = [
   },
   {
     id: 'gce-al',
-    institution: 'G.C.E. Advanced Level',
-    program: 'Mathematics Stream',
+    institution: 'Sri Dharmaloka College, Kelaniya',
+    program: 'G.C.E. Advanced Level — Mathematics Stream',
     period: '2022',
     level: 'Secondary',
   },

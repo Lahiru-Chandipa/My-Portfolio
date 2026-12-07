@@ -1,42 +1,49 @@
 import { useEffect, useState } from 'react';
 
+const SCROLL_OFFSET_PX = 140;
+const BOTTOM_THRESHOLD_PX = 40;
+
 export function useActiveSection(sectionIds: readonly string[]): string {
-  const [activeId, setActiveId] = useState<string>(sectionIds[0] ?? 'home');
+  const [activeId, setActiveId] = useState(sectionIds[0] ?? 'home');
 
   useEffect(() => {
     if (sectionIds.length === 0) return;
 
-    const handleScroll = () => {
-      const scrollPosition = window.scrollY + 140;
+    let rafId = 0;
 
-      // If near bottom of page, highlight the last visible section
-      if (
+    const resolveActiveSection = () => {
+      rafId = 0;
+      const isAtBottom =
         window.innerHeight + window.scrollY >=
-        document.documentElement.scrollHeight - 40
-      ) {
-        for (let i = sectionIds.length - 1; i >= 0; i--) {
-          const el = document.getElementById(sectionIds[i]);
-          if (el) {
-            setActiveId(sectionIds[i]);
-            return;
-          }
+        document.documentElement.scrollHeight - BOTTOM_THRESHOLD_PX;
+
+      if (isAtBottom) {
+        const lastMounted = [...sectionIds].reverse().find((id) => document.getElementById(id));
+        if (lastMounted) {
+          setActiveId(lastMounted);
+          return;
         }
       }
 
-      let current = sectionIds[0];
-      for (const id of sectionIds) {
-        const element = document.getElementById(id);
-        if (!element) continue;
-        if (element.offsetTop <= scrollPosition) {
-          current = id;
-        }
-      }
+      const scrollCursor = window.scrollY + SCROLL_OFFSET_PX;
+      const current = sectionIds.reduce((matched, id) => {
+        const el = document.getElementById(id);
+        return el && el.offsetTop <= scrollCursor ? id : matched;
+      }, sectionIds[0]);
+
       setActiveId(current);
     };
 
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    const scheduleUpdate = () => {
+      if (!rafId) rafId = requestAnimationFrame(resolveActiveSection);
+    };
+
+    resolveActiveSection();
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', scheduleUpdate);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
   }, [sectionIds]);
 
   return activeId;

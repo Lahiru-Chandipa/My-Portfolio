@@ -4,17 +4,21 @@ export interface SocialLink {
   url: string;
 }
 
+export type AboutPillarId = 'fullstack' | 'backend' | 'ai' | 'tooling';
+
+export interface AboutPillar {
+  id: AboutPillarId;
+  title: string;
+  subtitle: string;
+}
+
 export interface PersonalInfo {
   name: string;
   shortName: string;
-  monogram: string;
   title: string;
   heroSummary: string;
   aboutParagraphs: string[];
-  aboutHighlights: {
-    label: string;
-    value: string;
-  }[];
+  aboutPillars: AboutPillar[];
   profileImage: {
     src: string;
     alt: string;
@@ -32,42 +36,33 @@ export interface PersonalInfo {
 }
 
 export const personalInfo: PersonalInfo = {
-  name: 'Lahiru Chandipa Senadeera',
+  name: 'Lahiru Chandipa',
   shortName: 'Lahiru Chandipa',
-  monogram: 'LC',
-  title: 'Full-Stack Software Engineer | AI & ML Engineer',
+  title: 'Full-Stack Developer | AI & ML Engineer',
   heroSummary:
-    'Building scalable full-stack web applications and intelligent AI/ML systems with clean, modern software architecture.',
+    'Building scalable full-stack web applications and intelligent AI/ML systems with clean, modern architecture.',
   aboutParagraphs: [
-    'I am a Full-Stack Software Engineer and AI/ML Engineer focused on designing reliable software and intelligent applications. Working across React, TypeScript, Node.js, Java, Spring Boot, Python, and SQL/NoSQL databases lets me connect clean user interfaces with scalable backend systems.',
-    'My goal is to build practical, high-quality applications that solve real problems while continuously deepening my expertise in Artificial Intelligence, Machine Learning, and software architecture.',
+    'I am a Full-Stack Developer and AI/ML Engineer focused on building reliable web applications and intelligent solutions. Working across React, TypeScript, Node.js, Java, Spring Boot, Python, and SQL/NoSQL databases lets me connect responsive user interfaces with scalable backend systems.',
+    'My goal is to create practical, high-quality applications that solve real problems while continuously deepening my expertise in Artificial Intelligence, Machine Learning, and modern software architecture.',
   ],
-  aboutHighlights: [
-    {
-      label: 'Current Focus',
-      value: 'Full-Stack Engineering & AI/ML Systems',
-    },
-    {
-      label: 'Core Stack',
-      value: 'React, TypeScript, Node.js, Java, Python & SQL',
-    },
-    {
-      label: 'Approach',
-      value: 'Practical systems & continuous learning',
-    },
+  aboutPillars: [
+    { id: 'fullstack', title: 'Full-Stack', subtitle: 'React, TypeScript & Vite' },
+    { id: 'backend', title: 'Backend', subtitle: 'Node.js, Spring Boot & C#' },
+    { id: 'ai', title: 'AI & ML', subtitle: 'Python, Pandas & Scikit-learn' },
+    { id: 'tooling', title: 'UI & Tooling', subtitle: 'Tailwind CSS, Figma & Git' },
   ],
   profileImage: {
     src: '/images/profile.jpg',
-    alt: 'Lahiru Chandipa Senadeera',
+    alt: 'Lahiru Chandipa',
   },
   cv: {
     url: '/cv/Lahiru-Chandipa-Senadeera-CV.pdf',
-    fileName: 'Lahiru-Chandipa-Senadeera-CV.pdf',
+    fileName: 'Lahiru-Chandipa-CV.pdf',
   },
   contact: {
     email: 'chandipalahiru07@gmail.com',
     availabilityNote:
-      'Open to software engineering roles, AI/ML projects, and technical collaborations.',
+      'Open to full-stack development, AI/ML engineering, and technical collaborations.',
     formActionUrl: '',
   },
   socials: [

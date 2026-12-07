@@ -7,13 +7,11 @@ export type SkillCategoryId =
 
 export interface SkillItem {
   name: string;
-  tag?: string;
 }
 
 export interface SkillCategory {
   id: SkillCategoryId;
   title: string;
-  subtitle: string;
   items: SkillItem[];
 }
 
@@ -21,7 +19,6 @@ export const skillCategories: SkillCategory[] = [
   {
     id: 'frontend',
     title: 'Frontend',
-    subtitle: 'Interfaces, state management, and responsive styling',
     items: [
       { name: 'React.js' },
       { name: 'Vite' },
@@ -35,7 +32,6 @@ export const skillCategories: SkillCategory[] = [
   {
     id: 'backend',
     title: 'Backend',
-    subtitle: 'Server-side logic, APIs, and enterprise frameworks',
     items: [
       { name: 'Node.js' },
       { name: 'Express.js' },
@@ -49,7 +45,6 @@ export const skillCategories: SkillCategory[] = [
   {
     id: 'database',
     title: 'Database',
-    subtitle: 'Relational, document, and managed data platforms',
     items: [
       { name: 'PostgreSQL' },
       { name: 'MySQL' },
@@ -60,7 +55,6 @@ export const skillCategories: SkillCategory[] = [
   {
     id: 'ai',
     title: 'Programming & AI',
-    subtitle: 'AI concepts, data analysis, and notebook workflows',
     items: [
       { name: 'Python' },
       { name: 'Machine Learning' },
@@ -74,7 +68,6 @@ export const skillCategories: SkillCategory[] = [
   {
     id: 'tools',
     title: 'Tools',
-    subtitle: 'IDEs, design collaboration, and API testing workflows',
     items: [
       { name: 'Git' },
       { name: 'GitHub' },
