@@ -1,43 +1,49 @@
 @import "tailwindcss";
 
+:root {
+  --bg-base: #061126;
+  --surface: #081732;
+  --card: #0A1F44;
+  --cobalt: #1579E6;
+  --azure: #5BAFF9;
+  --ice: #B9DEFF;
+  --frost: #EAF6FF;
+  --success: #34D399;
+  --warning: #FBBF24;
+  --error: #F87171;
+  --main-gradient: linear-gradient(135deg, #1579E6, #5BAFF9);
+}
+
 @theme {
-  --color-canvas: #090b10;
-  --color-panel: #0d1118;
-  --color-card: #111622;
-  --color-card-hover: #161c2b;
-  --color-code: #151b28;
+  --color-canvas: #061126;
+  --color-surface: #081732;
+  --color-card: #0A1F44;
+  --color-cobalt: #1579E6;
+  --color-azure: #5BAFF9;
+  --color-ice: #B9DEFF;
+  --color-frost: #EAF6FF;
+  --color-success: #34D399;
+  --color-warning: #FBBF24;
+  --color-error: #F87171;
 }
 
 @layer base {
   html {
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
     scroll-padding-top: 5.5rem;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    background-color: #090b10;
-    color: #f1f5f9;
+    font-size: 16px;
+    background-color: var(--bg-base);
+    color: var(--frost);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-    }
   }
 
   body {
     margin: 0;
     min-height: 100vh;
-    background-color: #090b10;
-    color: #f1f5f9;
+    background-color: var(--bg-base);
+    color: var(--frost);
     overflow-x: hidden;
   }
 
@@ -45,7 +51,7 @@
   h2,
   h3,
   h4 {
-    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     letter-spacing: -0.025em;
   }
 
@@ -56,19 +62,68 @@
   }
 
   ::selection {
-    background-color: rgba(56, 189, 248, 0.16);
-    color: #38bdf8;
+    background-color: rgba(91, 175, 249, 0.3);
+    color: var(--frost);
   }
 
   :focus-visible {
-    outline: 2px solid #38bdf8;
+    outline: 2px solid var(--azure);
     outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
-.hero-grid {
-  background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
-  background-size: 48px 48px;
+/* Faint dot-grid pattern (5% opacity) with radial fade mask */
+.bg-dot-grid {
+  background-image: radial-gradient(rgba(185, 222, 255, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #061126 45%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #061126 45%, transparent 100%);
+}
+
+/* Subtle tiled noise/grain overlay cached as a compact GPU texture */
+.bg-noise {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+  opacity: 0.03;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #EAF6FF 0%, #B9DEFF 40%, #5BAFF9 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee-scroll 28s linear infinite;
+}
+
+.group:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
 }
