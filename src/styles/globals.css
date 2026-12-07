@@ -44,7 +44,7 @@
     min-height: 100vh;
     background-color: var(--bg-base);
     color: var(--frost);
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   h1,

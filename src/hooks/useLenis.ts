@@ -26,7 +26,8 @@ export function useLenis(disabled = false) {
       return;
     }
 
-    // Keep native wheel/trackpad scrolling instant (no artificial lag) while gliding anchor jumps smoothly.
+    // Keep native wheel/trackpad scrolling instant while gliding anchor jumps smoothly.
+    // Offset defaults to 0 because `html { scroll-padding-top: 5.5rem }` is applied by Lenis automatically.
     const lenis = new Lenis({
       smoothWheel: false,
       duration: SCROLL_DURATION_SEC,
@@ -49,7 +50,7 @@ export function useLenis(disabled = false) {
       if (!section) return;
 
       event.preventDefault();
-      lenis.scrollTo(section, { offset: -72, duration: SCROLL_DURATION_SEC });
+      lenis.scrollTo(section, { duration: SCROLL_DURATION_SEC });
     };
 
     document.addEventListener('click', handleAnchorClick);
