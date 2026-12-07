@@ -1,9 +1,14 @@
+import { useCallback, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
+import { AmbientBackground } from './components/AmbientBackground';
+import { CursorSpotlight } from './components/CursorSpotlight';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
-import { personalInfo } from './data/personalInfo';
+import { Preloader } from './components/Preloader';
+import { ScrollToTopButton } from './components/ScrollToTopButton';
+import { SECTION_IDS } from './data/navigation';
 import { useActiveSection } from './hooks/useActiveSection';
-import { useDownloadCV } from './hooks/useDownloadCV';
+import { useLenis } from './hooks/useLenis';
 import { About } from './sections/About';
 import { Contact } from './sections/Contact';
 import { Education } from './sections/Education';
@@ -12,51 +17,45 @@ import { Hero } from './sections/Hero';
 import { Projects } from './sections/Projects';
 import { Skills } from './sections/Skills';
 
-const SECTION_IDS = [
-  'home',
-  'about',
-  'skills',
-  'projects',
-  'education',
-  'experience',
-  'contact',
-] as const;
-
 export default function App() {
+  const [preloaderVisible, setPreloaderVisible] = useState(true);
   const activeSection = useActiveSection(SECTION_IDS);
-  const { status: cvStatus, errorMessage: cvError, downloadCV } = useDownloadCV(
-    personalInfo.cv.url,
-    personalInfo.cv.fileName
-  );
+  useLenis();
+
+  const handlePreloaderComplete = useCallback(() => {
+    setPreloaderVisible(false);
+  }, []);
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-canvas text-slate-100">
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-sky-400 focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-slate-950"
-        >
-          Skip to main content
-        </a>
+      <div className="relative min-h-screen bg-canvas text-frost">
+        <Preloader visible={preloaderVisible} onComplete={handlePreloaderComplete} />
+        <AmbientBackground />
+        <CursorSpotlight />
 
-        <Navbar
-          activeSection={activeSection}
-          onDownloadCV={downloadCV}
-          cvStatus={cvStatus}
-          cvError={cvError}
-        />
+        <div className="relative z-20">
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-azure focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-canvas"
+          >
+            Skip to main content
+          </a>
 
-        <main id="main-content">
-          <Hero onDownloadCV={downloadCV} cvStatus={cvStatus} />
-          <About />
-          <Skills />
-          <Projects />
-          <Education />
-          <Experience />
-          <Contact />
-        </main>
+          <Navbar activeSection={activeSection} />
 
-        <Footer />
+          <main id="main-content">
+            <Hero />
+            <About />
+            <Skills />
+            <Projects />
+            <Education />
+            <Experience />
+            <Contact />
+          </main>
+
+          <Footer />
+          <ScrollToTopButton />
+        </div>
       </div>
     </MotionConfig>
   );

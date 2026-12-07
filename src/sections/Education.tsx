@@ -1,68 +1,90 @@
-import { motion, useReducedMotion } from 'framer-motion';
-import { Calendar, GraduationCap } from 'lucide-react';
+import { useRef } from 'react';
+import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion';
+import { GraduationCap } from 'lucide-react';
 import { SectionHeading } from '../components/SectionHeading';
 import { SectionShell } from '../components/SectionShell';
 import { educationHistory } from '../data/education';
-import { scrollRevealProps } from '../utils/motion';
+import { EASE_OUT_CUBIC, cardHoverProps, scrollRevealProps } from '../utils/motion';
+
+const PILL_BADGE_CLASS =
+  'inline-flex items-center rounded-full border border-azure/45 bg-gradient-to-r from-cobalt/45 via-azure/25 to-cobalt/45 px-4 py-1 font-mono text-xs font-semibold tracking-wider text-frost shadow-sm shadow-cobalt/25';
 
 export function Education() {
   const prefersReducedMotion = useReducedMotion();
+  const timelineRef = useRef<HTMLDivElement>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ['start 75%', 'end 80%'],
+  });
+  const lineScaleY = useSpring(scrollYProgress, {
+    stiffness: 160,
+    damping: 28,
+    restDelta: 0.001,
+  });
 
   return (
-    <SectionShell id="education" surface="tinted">
+    <SectionShell id="education">
       <SectionHeading
         title="Academic Qualifications"
         description="My educational background and qualifications."
       />
 
-      <div className="relative mx-auto max-w-4xl">
+      <div ref={timelineRef} className="relative mx-auto max-w-4xl">
         <div
           aria-hidden="true"
-          className="absolute bottom-4 left-4 top-5 w-px bg-slate-600/80 sm:left-5"
+          className="absolute bottom-4 left-4 top-5 w-0.5 bg-cobalt/25 sm:left-5"
         />
 
-        <ol className="space-y-6">
+        <motion.div
+          aria-hidden="true"
+          style={prefersReducedMotion ? undefined : { scaleY: lineScaleY }}
+          className="absolute bottom-4 left-4 top-5 w-0.5 origin-top bg-gradient-to-b from-azure via-cobalt to-ice sm:left-5"
+        />
+
+        <ol className="space-y-5 md:space-y-6 lg:space-y-7">
           {educationHistory.map((item, index) => (
             <motion.li
               key={item.id}
               {...scrollRevealProps(prefersReducedMotion, {
-                delay: index * 0.05,
-                x: -12,
-                y: 0,
-                margin: '-50px',
+                delay: index * 0.09,
+                x: -14,
+                y: 8,
               })}
               className="relative pl-12 sm:pl-16"
             >
-              <span
+              <motion.span
                 aria-hidden="true"
-                className="absolute left-0 top-5 flex h-9 w-9 items-center justify-center rounded-full border border-slate-500 bg-card text-sky-400 shadow-sm sm:left-0.5"
+                initial={prefersReducedMotion ? false : { scale: 0.75, opacity: 0 }}
+                whileInView={prefersReducedMotion ? undefined : { scale: 1, opacity: 1 }}
+                viewport={{ once: true, amount: 0.16 }}
+                transition={{ duration: 0.4, delay: index * 0.09, ease: EASE_OUT_CUBIC }}
+                className="absolute left-4 top-6 flex h-9 w-9 -translate-x-1/2 items-center justify-center rounded-full border border-azure/60 bg-canvas text-azure shadow-sm shadow-cobalt/30 sm:left-5"
               >
                 <GraduationCap className="h-4 w-4" />
-              </span>
+              </motion.span>
 
-              <div className="rounded-2xl border border-slate-600/60 bg-card p-5 transition-colors hover:border-slate-500 sm:p-6">
-                <div className="flex flex-wrap items-center justify-between gap-2.5">
-                  <span className="rounded-md border border-slate-600/80 bg-panel px-3 py-1 font-mono text-xs font-medium text-slate-200">
-                    {item.level}
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-md bg-sky-400 px-3.5 py-1 font-mono text-xs font-bold text-slate-950 shadow-sm">
-                    <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>{item.period}</span>
-                  </span>
+              <motion.div
+                {...cardHoverProps(prefersReducedMotion, -4)}
+                className="rounded-2xl border border-cobalt/40 bg-card p-5 sm:p-6 lg:p-7 transition-[border-color,background-color,box-shadow] duration-300 ease-out hover:border-azure/70 hover:bg-[#0C2652] hover:shadow-lg hover:shadow-cobalt/20"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <span className={PILL_BADGE_CLASS}>{item.level}</span>
+                  <span className={PILL_BADGE_CLASS}>{item.period}</span>
                 </div>
 
-                <h3 className="mt-3.5 text-lg font-semibold text-slate-100 sm:text-xl">
+                <h3 className="mt-4 text-lg font-semibold text-frost sm:text-xl">
                   {item.institution}
                 </h3>
-                <p className="mt-1 text-sm font-medium text-slate-200 sm:text-base">
+                <p className="mt-1.5 text-sm font-medium leading-[1.65] text-ice sm:text-base">
                   {item.program}
                 </p>
                 {item.focus && (
-                  <p className="mt-1.5 text-xs sm:text-sm text-slate-300">
-                    Specialization: <span className="text-slate-100">{item.focus}</span>
+                  <p className="mt-2 text-xs leading-[1.65] text-ice sm:text-sm">
+                    Specialization: <span className="font-medium text-frost">{item.focus}</span>
                   </p>
                 )}
-              </div>
+              </motion.div>
             </motion.li>
           ))}
         </ol>
@@ -70,4 +92,3 @@ export function Education() {
     </SectionShell>
   );
 }
-

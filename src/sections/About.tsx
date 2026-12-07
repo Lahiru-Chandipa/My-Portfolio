@@ -24,15 +24,15 @@ export function About() {
     <SectionShell id="about">
       <SectionHeading title="About Me" />
 
-      <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+      <div className="grid items-center gap-10 md:gap-12 lg:grid-cols-12 lg:gap-16">
         <motion.div
           {...scrollRevealProps(prefersReducedMotion)}
           className="text-center lg:col-span-6 lg:text-left"
         >
-          <h3 className="text-xl font-bold tracking-tight text-slate-100 sm:text-2xl">
+          <h3 className="text-xl font-bold tracking-tight text-frost sm:text-2xl">
             Full-Stack Developer &amp; AI/ML Engineer
           </h3>
-          <div className="mt-4 space-y-4 text-sm leading-relaxed text-slate-200 sm:text-base">
+          <div className="mx-auto mt-5 max-w-prose space-y-5 text-sm leading-[1.75] text-ice sm:text-base lg:mx-0">
             {personalInfo.aboutParagraphs.map((paragraph, index) => (
               <p key={index}>{paragraph}</p>
             ))}
@@ -43,8 +43,8 @@ export function About() {
           variants={prefersReducedMotion ? undefined : staggerContainerVariants}
           initial={prefersReducedMotion ? false : 'hidden'}
           whileInView={prefersReducedMotion ? undefined : 'visible'}
-          viewport={{ once: true, margin: '-60px' }}
-          className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-6"
+          viewport={{ once: true, amount: 0.16 }}
+          className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 md:gap-6 lg:col-span-6"
         >
           {personalInfo.aboutPillars.map(({ id, title, subtitle }) => {
             const Icon = PILLAR_ICONS[id];
@@ -52,14 +52,14 @@ export function About() {
               <motion.div
                 key={id}
                 variants={prefersReducedMotion ? undefined : staggerItemVariants}
-                {...cardHoverProps(prefersReducedMotion)}
-                className="group flex flex-col items-center justify-center rounded-2xl border border-slate-700/70 bg-card px-6 py-7 text-center transition-colors duration-200 hover:border-sky-400/45 hover:shadow-lg hover:shadow-sky-500/5"
+                {...cardHoverProps(prefersReducedMotion, -4)}
+                className="group flex flex-col items-center justify-center rounded-2xl border border-cobalt/40 bg-card p-5 sm:p-6 lg:p-7 text-center transition-[border-color,background-color,box-shadow] duration-300 ease-out hover:border-azure/70 hover:bg-[#0C2652] hover:shadow-lg hover:shadow-cobalt/20"
               >
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-sky-400/15 text-sky-400 transition-transform duration-200 group-hover:scale-110 group-hover:-rotate-3">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-azure/30 bg-cobalt/35 text-azure transition-transform duration-300 ease-out group-hover:scale-105 group-hover:-rotate-3">
                   <Icon className="h-6 w-6" aria-hidden="true" />
                 </div>
-                <h4 className="mt-4 text-lg font-bold text-slate-100">{title}</h4>
-                <p className="mt-1 text-xs sm:text-sm text-slate-300">{subtitle}</p>
+                <h4 className="mt-4 text-lg font-bold text-frost">{title}</h4>
+                <p className="mt-1.5 text-xs leading-relaxed text-ice sm:text-sm">{subtitle}</p>
               </motion.div>
             );
           })}

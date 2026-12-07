@@ -16,7 +16,7 @@ import {
   experienceEntries,
   type ExperienceCategory,
 } from '../data/experience';
-import { scrollRevealProps } from '../utils/motion';
+import { cardHoverProps, scrollRevealProps } from '../utils/motion';
 
 const CATEGORY_ICONS: Record<ExperienceCategory, LucideIcon> = {
   'Work Experience': Briefcase,
@@ -74,54 +74,52 @@ export function Experience() {
             />
           )}
 
-          <div className="grid gap-5 md:grid-cols-2">
+          <div className="grid gap-4 sm:gap-5 md:grid-cols-2 md:gap-6 lg:gap-7">
             {visibleEntries.map((entry, index) => {
               const Icon = CATEGORY_ICONS[entry.category];
               return (
                 <motion.article
                   key={entry.id}
-                  {...scrollRevealProps(prefersReducedMotion, {
-                    delay: index * 0.05,
-                    margin: '-50px',
-                  })}
-                  className="rounded-2xl border border-slate-700/70 bg-card p-6 transition-all duration-200 hover:-translate-y-1 hover:border-sky-400/40 hover:shadow-lg hover:shadow-sky-500/5"
+                  {...scrollRevealProps(prefersReducedMotion, { delay: index * 0.09 })}
+                  {...cardHoverProps(prefersReducedMotion, -4)}
+                  className="rounded-2xl border border-cobalt/40 bg-card p-5 sm:p-6 lg:p-7 transition-[border-color,background-color,box-shadow] duration-300 ease-out hover:border-azure/70 hover:bg-[#0C2652] hover:shadow-lg hover:shadow-cobalt/20"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3.5">
-                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-sky-400/30 bg-sky-400/15 text-sky-400">
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-azure/30 bg-cobalt/35 text-azure">
                         <Icon className="h-5 w-5" aria-hidden="true" />
                       </div>
                       <div>
-                        <span className="font-mono text-xs text-sky-400">
+                        <span className="font-mono text-xs text-azure">
                           {entry.category}
                         </span>
-                        <h3 className="text-lg font-semibold text-slate-100">{entry.title}</h3>
+                        <h3 className="text-lg font-semibold text-frost">{entry.title}</h3>
                       </div>
                     </div>
                     {entry.period && (
-                      <span className="font-mono text-xs text-slate-300">
+                      <span className="font-mono text-xs text-ice">
                         {entry.period}
                       </span>
                     )}
                   </div>
 
-                  <p className="mt-3 text-sm sm:text-base font-medium text-slate-200">
+                  <p className="mt-3 text-sm sm:text-base font-medium text-frost">
                     {entry.organization}
                     {entry.location ? ` · ${entry.location}` : ''}
                   </p>
 
                   {entry.description && (
-                    <p className="mt-2.5 text-sm leading-relaxed text-slate-300">
+                    <p className="mt-3 text-sm leading-[1.7] text-ice">
                       {entry.description}
                     </p>
                   )}
 
                   {entry.highlights?.length ? (
-                    <ul className="mt-3 space-y-1.5 text-xs sm:text-sm text-slate-300">
+                    <ul className="mt-3.5 space-y-2 text-xs leading-[1.65] text-ice sm:text-sm">
                       {entry.highlights.map((highlight) => (
                         <li key={highlight} className="flex items-start gap-2">
                           <span
-                            className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-400"
+                            className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-azure"
                             aria-hidden="true"
                           />
                           <span>{highlight}</span>
@@ -135,7 +133,7 @@ export function Experience() {
                       href={entry.credentialUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-4 inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-sky-400 hover:underline"
+                      className="mt-4 inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-azure hover:underline"
                     >
                       <span>View Credential</span>
                       <ExternalLink className="h-4 w-4" aria-hidden="true" />
@@ -148,29 +146,37 @@ export function Experience() {
         </>
       ) : (
         <motion.div
-          {...scrollRevealProps(prefersReducedMotion, { margin: '-50px' })}
-          className="rounded-2xl border border-slate-700/70 bg-card p-6 transition-all duration-200 hover:border-sky-400/40 sm:p-8"
+          {...scrollRevealProps(prefersReducedMotion)}
+          className="rounded-2xl border border-cobalt/40 bg-card p-5 sm:p-6 lg:p-8 transition-[border-color,box-shadow] duration-300 hover:border-azure/70 hover:shadow-lg hover:shadow-cobalt/20"
         >
-          <div className="grid items-center gap-6 lg:grid-cols-12">
+          <div className="grid items-center gap-6 md:gap-8 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <h3 className="text-lg sm:text-xl font-semibold text-slate-100">
-                Open to internships, full-stack &amp; AI/ML opportunities
-              </h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-slate-300">
+              <div className="flex items-start gap-3">
+                <span className="relative mt-2 flex h-3 w-3 shrink-0" aria-hidden="true">
+                  {!prefersReducedMotion && (
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-75" />
+                  )}
+                  <span className="relative inline-flex h-3 w-3 rounded-full bg-success shadow-[0_0_12px_rgba(52,211,153,0.85)]" />
+                </span>
+                <h3 className="text-lg font-semibold text-frost sm:text-xl">
+                  Open to internships, full-stack &amp; AI/ML opportunities
+                </h3>
+              </div>
+              <p className="mt-3 max-w-prose text-sm leading-[1.75] text-ice sm:text-base">
                 I am actively looking for internships, job opportunities, and hands-on industry
                 experience in full-stack development and AI/ML engineering.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:col-span-5">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:col-span-5">
               {experienceCategories.map((category) => {
                 const Icon = CATEGORY_ICONS[category];
                 return (
                   <div
                     key={category}
-                    className="flex items-center gap-2.5 rounded-xl border border-slate-600/70 bg-slate-800/75 px-3.5 py-2.5 text-xs sm:text-sm text-slate-100 transition-all duration-150 hover:-translate-y-0.5 hover:border-sky-400/50"
+                    className="flex items-center gap-2.5 rounded-xl border border-cobalt/45 bg-surface px-4 py-3 text-xs text-frost transition-[border-color,background-color,transform] duration-250 [@media(hover:hover)]:hover:-translate-y-0.5 hover:border-azure hover:bg-cobalt/20 sm:text-sm"
                   >
-                    <Icon className="h-4 w-4 shrink-0 text-sky-400" aria-hidden="true" />
+                    <Icon className="h-4 w-4 shrink-0 text-azure" aria-hidden="true" />
                     <span className="truncate">{category}</span>
                   </div>
                 );
@@ -182,4 +188,3 @@ export function Experience() {
     </SectionShell>
   );
 }
-
