@@ -57,7 +57,7 @@ export function Navbar({ activeSection }: NavbarProps) {
           className="flex items-center gap-2.5 transition-transform duration-250 hover:scale-105"
         >
           <LogoMark className="h-10 w-10 shrink-0" />
-          <span className="text-lg font-bold tracking-tight text-frost">
+          <span className="text-xl font-bold tracking-tight text-frost">
             Lahiru
           </span>
         </a>
@@ -70,7 +70,7 @@ export function Navbar({ activeSection }: NavbarProps) {
                 key={id}
                 href={`#${id}`}
                 aria-current={isActive ? 'page' : undefined}
-                className={`relative py-1.5 text-[15px] font-bold transition-colors duration-250 ${
+                className={`relative py-1.5 text-base font-bold transition-colors duration-250 ${
                   isActive
                     ? 'text-azure'
                     : 'text-frost hover:text-azure after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:rounded-full after:bg-azure/70 after:transition-transform after:duration-250 hover:after:scale-x-100'
