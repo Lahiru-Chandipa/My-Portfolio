@@ -3,7 +3,9 @@ import { BrainCircuit, Code2, Palette, Server, type LucideIcon } from 'lucide-re
 import { SectionHeading } from '../components/SectionHeading';
 import { SectionShell } from '../components/SectionShell';
 import { personalInfo, type AboutPillarId } from '../data/personalInfo';
+import { useFinePointer } from '../hooks/useFinePointer';
 import {
+  VIEWPORT_ONCE,
   cardHoverProps,
   scrollRevealProps,
   staggerContainerVariants,
@@ -19,6 +21,7 @@ const PILLAR_ICONS: Record<AboutPillarId, LucideIcon> = {
 
 export function About() {
   const prefersReducedMotion = useReducedMotion();
+  const finePointer = useFinePointer();
 
   return (
     <SectionShell id="about">
@@ -43,7 +46,7 @@ export function About() {
           variants={prefersReducedMotion ? undefined : staggerContainerVariants}
           initial={prefersReducedMotion ? false : 'hidden'}
           whileInView={prefersReducedMotion ? undefined : 'visible'}
-          viewport={{ once: true, amount: 0.16 }}
+          viewport={VIEWPORT_ONCE}
           className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 md:gap-6 lg:col-span-6"
         >
           {personalInfo.aboutPillars.map(({ id, title, subtitle }) => {
@@ -52,10 +55,10 @@ export function About() {
               <motion.div
                 key={id}
                 variants={prefersReducedMotion ? undefined : staggerItemVariants}
-                {...cardHoverProps(prefersReducedMotion, -4)}
+                {...cardHoverProps(prefersReducedMotion, -4, finePointer)}
                 className="group flex flex-col items-center justify-center rounded-2xl border border-cobalt/40 bg-card p-5 sm:p-6 lg:p-7 text-center transition-[border-color,background-color,box-shadow] duration-300 ease-out hover:border-azure/70 hover:bg-[#0C2652] hover:shadow-lg hover:shadow-cobalt/20"
               >
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-azure/30 bg-cobalt/35 text-azure transition-transform duration-300 ease-out group-hover:scale-105 group-hover:-rotate-3">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-azure/30 bg-cobalt/35 text-azure transition-transform duration-300 ease-out [@media(hover:hover)]:group-hover:scale-105 [@media(hover:hover)]:group-hover:-rotate-3">
                   <Icon className="h-6 w-6" aria-hidden="true" />
                 </div>
                 <h4 className="mt-4 text-lg font-bold text-frost">{title}</h4>

@@ -16,7 +16,8 @@ import { SectionShell } from '../components/SectionShell';
 import { SOCIAL_ICONS } from '../components/SocialLinks';
 import { personalInfo } from '../data/personalInfo';
 import { useCopyFeedback } from '../hooks/useCopyFeedback';
-import { EASE_OUT_CUBIC, cardHoverProps, scrollRevealProps } from '../utils/motion';
+import { useFinePointer } from '../hooks/useFinePointer';
+import { DURATION, EASE_OUT_CUBIC, cardHoverProps, scrollRevealProps } from '../utils/motion';
 
 interface ContactFormState {
   name: string;
@@ -40,6 +41,7 @@ function buildMailtoHref(name: string, subject: string, message: string): string
 
 export function Contact() {
   const prefersReducedMotion = useReducedMotion();
+  const finePointer = useFinePointer();
   const { copied, copy } = useCopyFeedback();
 
   const [form, setForm] = useState<ContactFormState>(INITIAL_FORM);
@@ -105,7 +107,7 @@ export function Contact() {
           className="flex flex-col gap-5 lg:col-span-5"
         >
           <motion.div
-            {...cardHoverProps(prefersReducedMotion, -4)}
+            {...cardHoverProps(prefersReducedMotion, -4, finePointer)}
             className="rounded-2xl border border-cobalt/40 bg-card p-5 sm:p-6 lg:p-7 transition-[border-color,box-shadow] duration-300 ease-out hover:border-azure/70 hover:shadow-lg hover:shadow-cobalt/20"
           >
             <span className="font-mono text-xs font-medium uppercase tracking-wider text-azure">
@@ -158,15 +160,16 @@ export function Contact() {
                   href={url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  {...cardHoverProps(prefersReducedMotion, -2)}
-                  className="group flex items-center justify-between rounded-xl border border-cobalt/40 bg-card px-4 py-3 transition-colors duration-200 hover:border-azure/70 hover:shadow-md hover:shadow-cobalt/20"
+                  {...cardHoverProps(prefersReducedMotion, -3, finePointer)}
+                  whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}
+                  className="group flex items-center justify-between rounded-xl border border-cobalt/40 bg-card px-4 py-3 transition-[border-color,box-shadow] duration-250 hover:border-azure/70 hover:shadow-md hover:shadow-cobalt/20"
                 >
                   <div className="flex items-center gap-2.5">
                     <Icon className="h-5 w-5 shrink-0 text-white transition-colors duration-200 group-hover:text-azure" />
                     <span className="text-sm font-semibold text-frost">{label}</span>
                   </div>
                   <ArrowUpRight
-                    className="h-4 w-4 shrink-0 text-ice transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-azure"
+                    className="h-4 w-4 shrink-0 text-ice transition-transform duration-200 [@media(hover:hover)]:group-hover:-translate-y-0.5 [@media(hover:hover)]:group-hover:translate-x-0.5 group-hover:text-azure"
                     aria-hidden="true"
                   />
                 </motion.a>
@@ -176,7 +179,7 @@ export function Contact() {
         </motion.div>
 
         <motion.div
-          {...scrollRevealProps(prefersReducedMotion, { delay: 0.09 })}
+          {...scrollRevealProps(prefersReducedMotion, { delay: DURATION.stagger })}
           className="lg:col-span-7"
         >
           <form

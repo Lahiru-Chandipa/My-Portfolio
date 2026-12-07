@@ -16,7 +16,15 @@ import {
   experienceEntries,
   type ExperienceCategory,
 } from '../data/experience';
-import { cardHoverProps, scrollRevealProps } from '../utils/motion';
+import { useFinePointer } from '../hooks/useFinePointer';
+import {
+  DURATION,
+  VIEWPORT_ONCE,
+  cardHoverProps,
+  scrollRevealProps,
+  staggerContainerVariants,
+  staggerItemVariants,
+} from '../utils/motion';
 
 const CATEGORY_ICONS: Record<ExperienceCategory, LucideIcon> = {
   'Work Experience': Briefcase,
@@ -30,6 +38,7 @@ type ExperienceFilter = 'All' | ExperienceCategory;
 
 export function Experience() {
   const prefersReducedMotion = useReducedMotion();
+  const finePointer = useFinePointer();
   const [selectedCategory, setSelectedCategory] = useState<ExperienceFilter>('All');
 
   const populatedEntries = useMemo(
@@ -80,8 +89,8 @@ export function Experience() {
               return (
                 <motion.article
                   key={entry.id}
-                  {...scrollRevealProps(prefersReducedMotion, { delay: index * 0.09 })}
-                  {...cardHoverProps(prefersReducedMotion, -4)}
+                  {...scrollRevealProps(prefersReducedMotion, { delay: index * DURATION.stagger })}
+                  {...cardHoverProps(prefersReducedMotion, -4, finePointer)}
                   className="rounded-2xl border border-cobalt/40 bg-card p-5 sm:p-6 lg:p-7 transition-[border-color,background-color,box-shadow] duration-300 ease-out hover:border-azure/70 hover:bg-[#0C2652] hover:shadow-lg hover:shadow-cobalt/20"
                 >
                   <div className="flex items-start justify-between gap-3">
@@ -168,20 +177,27 @@ export function Experience() {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:col-span-5">
+            <motion.div
+              variants={prefersReducedMotion ? undefined : staggerContainerVariants}
+              initial={prefersReducedMotion ? false : 'hidden'}
+              whileInView={prefersReducedMotion ? undefined : 'visible'}
+              viewport={VIEWPORT_ONCE}
+              className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:col-span-5"
+            >
               {experienceCategories.map((category) => {
                 const Icon = CATEGORY_ICONS[category];
                 return (
-                  <div
+                  <motion.div
                     key={category}
+                    variants={prefersReducedMotion ? undefined : staggerItemVariants}
                     className="flex items-center gap-2.5 rounded-xl border border-cobalt/45 bg-surface px-4 py-3 text-xs text-frost transition-[border-color,background-color,transform] duration-250 [@media(hover:hover)]:hover:-translate-y-0.5 hover:border-azure hover:bg-cobalt/20 sm:text-sm"
                   >
                     <Icon className="h-4 w-4 shrink-0 text-azure" aria-hidden="true" />
                     <span className="truncate">{category}</span>
-                  </div>
+                  </motion.div>
                 );
               })}
-            </div>
+            </motion.div>
           </div>
         </motion.div>
       )}

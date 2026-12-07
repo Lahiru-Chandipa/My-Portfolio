@@ -4,13 +4,21 @@ import { GraduationCap } from 'lucide-react';
 import { SectionHeading } from '../components/SectionHeading';
 import { SectionShell } from '../components/SectionShell';
 import { educationHistory } from '../data/education';
-import { EASE_OUT_CUBIC, cardHoverProps, scrollRevealProps } from '../utils/motion';
+import { useFinePointer } from '../hooks/useFinePointer';
+import {
+  DURATION,
+  EASE_OUT_CUBIC,
+  VIEWPORT_ONCE,
+  cardHoverProps,
+  scrollRevealProps,
+} from '../utils/motion';
 
 const PILL_BADGE_CLASS =
   'inline-flex items-center rounded-full border border-azure/45 bg-gradient-to-r from-cobalt/45 via-azure/25 to-cobalt/45 px-4 py-1 font-mono text-xs font-semibold tracking-wider text-frost shadow-sm shadow-cobalt/25';
 
 export function Education() {
   const prefersReducedMotion = useReducedMotion();
+  const finePointer = useFinePointer();
   const timelineRef = useRef<HTMLDivElement>(null);
 
   const { scrollYProgress } = useScroll({
@@ -47,7 +55,7 @@ export function Education() {
             <motion.li
               key={item.id}
               {...scrollRevealProps(prefersReducedMotion, {
-                delay: index * 0.09,
+                delay: index * DURATION.stagger,
                 x: -14,
                 y: 8,
               })}
@@ -57,15 +65,19 @@ export function Education() {
                 aria-hidden="true"
                 initial={prefersReducedMotion ? false : { scale: 0.75, opacity: 0 }}
                 whileInView={prefersReducedMotion ? undefined : { scale: 1, opacity: 1 }}
-                viewport={{ once: true, amount: 0.16 }}
-                transition={{ duration: 0.4, delay: index * 0.09, ease: EASE_OUT_CUBIC }}
+                viewport={VIEWPORT_ONCE}
+                transition={{
+                  duration: 0.4,
+                  delay: index * DURATION.stagger,
+                  ease: EASE_OUT_CUBIC,
+                }}
                 className="absolute left-4 top-6 flex h-9 w-9 -translate-x-1/2 items-center justify-center rounded-full border border-azure/60 bg-canvas text-azure shadow-sm shadow-cobalt/30 sm:left-5"
               >
                 <GraduationCap className="h-4 w-4" />
               </motion.span>
 
               <motion.div
-                {...cardHoverProps(prefersReducedMotion, -4)}
+                {...cardHoverProps(prefersReducedMotion, -4, finePointer)}
                 className="rounded-2xl border border-cobalt/40 bg-card p-5 sm:p-6 lg:p-7 transition-[border-color,background-color,box-shadow] duration-300 ease-out hover:border-azure/70 hover:bg-[#0C2652] hover:shadow-lg hover:shadow-cobalt/20"
               >
                 <div className="flex flex-wrap items-center justify-between gap-3">

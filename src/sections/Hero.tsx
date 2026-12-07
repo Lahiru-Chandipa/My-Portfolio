@@ -4,14 +4,27 @@ import { DownloadCVButton } from '../components/DownloadCVButton';
 import { SocialIconLinks } from '../components/SocialLinks';
 import { personalInfo } from '../data/personalInfo';
 import { useDownloadCV } from '../hooks/useDownloadCV';
-import { EASE_OUT_CUBIC, entranceProps } from '../utils/motion';
+import { DURATION, EASE_OUT_CUBIC } from '../utils/motion';
 
-export function Hero() {
+interface HeroProps {
+  ready?: boolean;
+}
+
+export function Hero({ ready = true }: HeroProps) {
   const prefersReducedMotion = useReducedMotion();
   const { status: cvStatus, errorMessage: cvError, downloadCV } = useDownloadCV(
     personalInfo.cv.url,
     personalInfo.cv.fileName
   );
+
+  const reveal = (delay: number, duration: number, y: number) =>
+    prefersReducedMotion
+      ? {}
+      : {
+          initial: { opacity: 0, y },
+          animate: ready ? { opacity: 1, y: 0 } : { opacity: 0, y },
+          transition: { duration, delay, ease: EASE_OUT_CUBIC },
+        };
 
   return (
     <section
@@ -23,51 +36,50 @@ export function Hero() {
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
           <div className="flex flex-col items-center text-center lg:col-span-7 lg:items-start lg:text-left">
             <motion.p
-              {...entranceProps(prefersReducedMotion, 0, 0.55)}
+              {...reveal(0.05, 0.55, 14)}
               className="text-lg font-medium text-ice sm:text-xl"
             >
               Hi, I am
             </motion.p>
 
             <motion.h1
-              {...entranceProps(prefersReducedMotion, 0.08, 0.7)}
+              {...reveal(0.12, DURATION.hero, 18)}
               className="mt-3 text-4xl font-bold tracking-tight text-frost sm:text-5xl lg:text-[4rem] lg:leading-[1.1]"
             >
               {personalInfo.name}
             </motion.h1>
 
             <motion.h2
-              {...entranceProps(prefersReducedMotion, 0.16, 0.6)}
+              {...reveal(0.22, 0.6, 16)}
               className="mt-4 text-xl font-bold tracking-tight text-azure sm:text-2xl lg:text-[2rem]"
             >
               {personalInfo.title}
             </motion.h2>
 
             <motion.p
-              {...entranceProps(prefersReducedMotion, 0.24, 0.6)}
+              {...reveal(0.3, 0.6, 14)}
               className="mx-auto mt-5 max-w-xl text-sm leading-[1.75] text-ice sm:text-base lg:mx-0"
             >
               {personalInfo.heroSummary}
             </motion.p>
 
-            <motion.div
-              {...entranceProps(prefersReducedMotion, 0.3, 0.5)}
-              className="mt-7"
-            >
+            <div className="mt-7">
               <SocialIconLinks
                 variant="circle"
+                stagger={ready}
+                staggerDelay={0.36}
                 className="justify-center lg:justify-start"
               />
-            </motion.div>
+            </div>
 
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4 lg:justify-start">
-              <motion.div {...entranceProps(prefersReducedMotion, 0.36, 0.5)}>
+              <motion.div {...reveal(0.42, 0.5, 14)}>
                 <Button href="#projects" variant="primary" size="lg">
                   View Projects
                 </Button>
               </motion.div>
 
-              <motion.div {...entranceProps(prefersReducedMotion, 0.44, 0.5)}>
+              <motion.div {...reveal(0.5, 0.5, 14)}>
                 <DownloadCVButton
                   status={cvStatus}
                   onDownload={downloadCV}
@@ -85,15 +97,15 @@ export function Hero() {
           </div>
 
           <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.14, ease: EASE_OUT_CUBIC }}
+            {...reveal(0.18, DURATION.hero, 18)}
             className="lg:col-span-5"
           >
-            <div className="group relative mx-auto flex h-72 w-72 items-center justify-center sm:h-88 sm:w-88 lg:h-96 lg:w-96">
-              <div
+            <div className="relative mx-auto flex h-72 w-72 select-none items-center justify-center sm:h-88 sm:w-88 lg:h-96 lg:w-96">
+              <motion.div
                 aria-hidden="true"
-                className="absolute -inset-4 rounded-full bg-[radial-gradient(circle,rgba(21,121,230,0.28)_0%,rgba(91,175,249,0.08)_50%,transparent_72%)] transition-opacity duration-300 group-hover:opacity-100"
+                animate={prefersReducedMotion ? undefined : { opacity: [0.65, 0.95, 0.65] }}
+                transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
+                className="hidden sm:block absolute -inset-4 rounded-full bg-[radial-gradient(circle,rgba(21,121,230,0.28)_0%,rgba(91,175,249,0.08)_50%,transparent_72%)]"
               />
 
               <div className="relative h-full w-full rounded-full bg-gradient-to-br from-azure via-cobalt to-ice p-[2px] shadow-2xl shadow-cobalt/35">
@@ -104,7 +116,8 @@ export function Hero() {
                     loading="eager"
                     fetchPriority="high"
                     decoding="async"
-                    className="h-full w-full object-cover object-[50%_18%] transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+                    draggable={false}
+                    className="pointer-events-none h-full w-full select-none object-cover object-[50%_18%] [-webkit-touch-callout:none]"
                   />
                 </div>
               </div>
