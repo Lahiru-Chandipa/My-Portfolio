@@ -1,8 +1,15 @@
-import { useEffect, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { useEffect, useState, type MouseEvent } from 'react';
+import {
+  AnimatePresence,
+  motion,
+  useMotionValueEvent,
+  useReducedMotion,
+  useScroll,
+} from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { NAV_ITEMS } from '../data/navigation';
 import { personalInfo } from '../data/personalInfo';
+import { LogoMark } from './Logo';
 
 interface NavbarProps {
   activeSection: string;
@@ -12,13 +19,11 @@ export function Navbar({ activeSection }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const prefersReducedMotion = useReducedMotion();
+  const { scrollY } = useScroll();
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 16);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  useMotionValueEvent(scrollY, 'change', (latest) => {
+    setScrolled(latest > 20);
+  });
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -29,23 +34,34 @@ export function Navbar({ activeSection }: NavbarProps) {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [mobileOpen]);
 
+  const handleLogoClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    event.preventDefault();
+    window.scrollTo(0, 0);
+    window.location.assign(`${window.location.pathname}${window.location.search}`);
+  };
+
   return (
     <header
-      className={`sticky top-0 z-40 w-full transition-colors duration-200 ${scrolled
-        ? 'border-b border-slate-700/70 bg-canvas/90 backdrop-blur-xl'
-        : 'bg-transparent'
-        }`}
+      className={`fixed left-0 right-0 top-0 z-40 transition-[background-color,border-color,box-shadow] duration-300 ${
+        scrolled || mobileOpen
+          ? 'border-b border-cobalt/35 bg-canvas/90 backdrop-blur-xl shadow-lg shadow-canvas/40'
+          : 'bg-canvas/40 backdrop-blur-sm'
+      }`}
     >
-      <div className="mx-auto flex h-20 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-20 max-w-[1160px] items-center justify-between px-5 sm:px-6 lg:px-8">
         <a
-          href="#home"
-          className="text-2xl font-extrabold tracking-tight text-sky-400 transition-transform duration-150 hover:scale-105"
+          href="/"
+          onClick={handleLogoClick}
+          aria-label={`${personalInfo.name}, refresh and go to top`}
+          className="flex items-center gap-2.5 transition-transform duration-250 hover:scale-105"
         >
-          {personalInfo.monogram}
-          <span className="text-slate-100">.</span>
+          <LogoMark className="h-10 w-10 shrink-0" />
+          <span className="text-lg font-bold tracking-tight text-frost">
+            Lahiru
+          </span>
         </a>
 
-        <nav aria-label="Primary navigation" className="hidden items-center gap-8 lg:flex">
+        <nav aria-label="Primary navigation" className="hidden items-center gap-7 lg:flex">
           {NAV_ITEMS.map(({ id, label }) => {
             const isActive = activeSection === id;
             return (
@@ -53,15 +69,18 @@ export function Navbar({ activeSection }: NavbarProps) {
                 key={id}
                 href={`#${id}`}
                 aria-current={isActive ? 'page' : undefined}
-                className={`relative py-1.5 text-base font-semibold transition-colors duration-150 ${isActive ? 'text-sky-400' : 'text-slate-200 hover:text-white'
-                  }`}
+                className={`relative py-1.5 text-[15px] font-bold transition-colors duration-250 ${
+                  isActive
+                    ? 'text-azure'
+                    : 'text-frost hover:text-azure after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:rounded-full after:bg-azure/70 after:transition-transform after:duration-250 hover:after:scale-x-100'
+                }`}
               >
                 {label}
                 {isActive && (
                   <motion.span
                     layoutId={prefersReducedMotion ? undefined : 'navbar-active-underline'}
-                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                    className="absolute bottom-0 left-0 right-0 h-0.5 rounded-full bg-sky-400"
+                    transition={{ type: 'spring', stiffness: 360, damping: 30 }}
+                    className="absolute bottom-0 left-0 right-0 h-0.5 rounded-full bg-azure"
                   />
                 )}
               </a>
@@ -75,7 +94,7 @@ export function Navbar({ activeSection }: NavbarProps) {
           aria-expanded={mobileOpen}
           aria-controls="mobile-navigation"
           aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-slate-700 bg-card text-slate-100 transition-colors hover:border-sky-400 hover:text-sky-400 lg:hidden cursor-pointer"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-cobalt/50 bg-card text-frost transition-colors hover:border-azure hover:text-azure lg:hidden cursor-pointer"
         >
           {mobileOpen ? (
             <X className="h-5 w-5" aria-hidden="true" />
@@ -92,27 +111,31 @@ export function Navbar({ activeSection }: NavbarProps) {
             initial={prefersReducedMotion ? false : { opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={prefersReducedMotion ? undefined : { opacity: 0, height: 0 }}
-            transition={{ duration: 0.2 }}
-            className="overflow-hidden border-b border-slate-700/70 bg-card lg:hidden"
+            transition={{ duration: 0.22 }}
+            className="overflow-hidden border-b border-cobalt/35 bg-surface/95 backdrop-blur-xl lg:hidden"
           >
             <nav
               aria-label="Mobile navigation"
               className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-4 sm:px-6"
             >
-              {NAV_ITEMS.map(({ id, label }) => (
-                <a
-                  key={id}
-                  href={`#${id}`}
-                  onClick={() => setMobileOpen(false)}
-                  aria-current={activeSection === id ? 'page' : undefined}
-                  className={`rounded-md px-3.5 py-2.5 text-base font-semibold transition-colors ${activeSection === id
-                    ? 'bg-sky-400/15 text-sky-400'
-                    : 'text-slate-200 hover:bg-panel hover:text-white'
+              {NAV_ITEMS.map(({ id, label }) => {
+                const isActive = activeSection === id;
+                return (
+                  <a
+                    key={id}
+                    href={`#${id}`}
+                    onClick={() => setMobileOpen(false)}
+                    aria-current={isActive ? 'page' : undefined}
+                    className={`rounded-xl px-4 py-2.5 text-base font-bold transition-colors ${
+                      isActive
+                        ? 'bg-cobalt/30 text-azure'
+                        : 'text-frost hover:bg-card hover:text-azure'
                     }`}
-                >
-                  {label}
-                </a>
-              ))}
+                  >
+                    {label}
+                  </a>
+                );
+              })}
             </nav>
           </motion.div>
         )}

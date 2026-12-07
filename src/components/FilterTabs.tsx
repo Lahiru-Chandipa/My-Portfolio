@@ -24,10 +24,11 @@ export function FilterTabs<T extends string>({
             role="tab"
             aria-selected={isSelected}
             onClick={() => onSelect(option)}
-            className={`rounded-md px-4 py-2 text-xs sm:text-sm font-medium transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer ${isSelected
-              ? 'bg-sky-400 font-semibold text-slate-950 shadow-sm shadow-sky-500/20'
-              : 'border border-slate-700/80 bg-card text-slate-200 hover:border-sky-400/50 hover:text-white'
-              }`}
+            className={`rounded-xl px-4 py-2 text-xs sm:text-sm font-medium transition-[background-color,border-color,color,transform,box-shadow] duration-200 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer ${
+              isSelected
+                ? 'bg-azure font-semibold text-canvas shadow-md shadow-cobalt/30'
+                : 'border border-cobalt/45 bg-card text-ice hover:border-azure hover:text-frost'
+            }`}
           >
             {option}
           </button>

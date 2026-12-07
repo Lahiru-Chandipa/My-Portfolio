@@ -17,22 +17,20 @@ const STATUS_META: Record<
 > = {
   idle: { icon: Download, label: 'Download CV' },
   loading: { icon: Loader2, label: 'Preparing...', iconClass: 'animate-spin' },
-  success: { icon: Check, label: 'Downloaded', iconClass: 'text-emerald-400' },
+  success: { icon: Check, label: 'Downloaded', iconClass: 'text-success' },
   error: { icon: Download, label: 'Download CV' },
 };
 
 export function DownloadCVButton({
   status,
   onDownload,
-  variant = 'primary',
+  variant = 'secondary',
   size = 'md',
   idleLabel = 'Download CV',
   className = '',
 }: DownloadCVButtonProps) {
   const { icon: Icon, label, iconClass } = STATUS_META[status];
   const resolvedLabel = status === 'idle' || status === 'error' ? idleLabel : label;
-  const resolvedIconClass =
-    status === 'success' && variant === 'primary' ? '' : (iconClass ?? '');
 
   return (
     <Button
@@ -43,7 +41,7 @@ export function DownloadCVButton({
       disabled={status === 'loading'}
       className={className}
     >
-      <Icon className={`h-4 w-4 ${resolvedIconClass}`} aria-hidden="true" />
+      <Icon className={`h-4 w-4 ${iconClass ?? ''}`} aria-hidden="true" />
       <span>{resolvedLabel}</span>
     </Button>
   );

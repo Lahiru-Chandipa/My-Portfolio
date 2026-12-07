@@ -35,31 +35,23 @@ export function SkillCard({ category, index, className = '' }: SkillCardProps) {
 
   return (
     <motion.article
-      {...scrollRevealProps(prefersReducedMotion, { delay: index * 0.05, y: 18 })}
-      {...cardHoverProps(prefersReducedMotion)}
-      className={`group flex flex-col justify-between rounded-2xl border border-slate-700/70 bg-card p-6 transition-colors duration-200 hover:border-sky-400/45 hover:shadow-lg hover:shadow-sky-500/5 ${className}`}
+      {...scrollRevealProps(prefersReducedMotion, { delay: index * 0.09 })}
+      {...cardHoverProps(prefersReducedMotion, -4)}
+      className={`group flex flex-col justify-between rounded-2xl border border-cobalt/40 bg-card p-5 sm:p-6 lg:p-7 transition-[border-color,background-color,box-shadow] duration-300 ease-out hover:border-azure/70 hover:bg-[#0C2652] hover:shadow-lg hover:shadow-cobalt/20 ${className}`}
     >
       <div>
-        <div className="mb-5 flex items-start justify-between gap-3">
-          <div className="flex items-center gap-3.5">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-sky-400/30 bg-sky-400/15 text-sky-400 transition-transform duration-200 group-hover:scale-110 group-hover:-rotate-3">
-              <Icon className="h-6 w-6" aria-hidden="true" />
-            </div>
-            <div>
-              <h3 className="text-lg font-semibold text-slate-100">{category.title}</h3>
-              <p className="mt-0.5 text-xs sm:text-sm text-slate-300">{category.subtitle}</p>
-            </div>
+        <div className="mb-5 flex items-center gap-3.5">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-azure/30 bg-cobalt/35 text-azure transition-transform duration-300 ease-out group-hover:scale-105 group-hover:-rotate-3">
+            <Icon className="h-5 w-5" aria-hidden="true" />
           </div>
-          <span className="font-mono text-xs font-medium text-slate-300">
-            {String(category.items.length).padStart(2, '0')}
-          </span>
+          <h3 className="text-lg font-semibold text-frost">{category.title}</h3>
         </div>
 
         <motion.ul
           variants={prefersReducedMotion ? undefined : staggerContainerVariants}
           initial={prefersReducedMotion ? false : 'hidden'}
           whileInView={prefersReducedMotion ? undefined : 'visible'}
-          viewport={{ once: true, margin: '-40px' }}
+          viewport={{ once: true, amount: 0.16 }}
           className="flex flex-wrap gap-2.5"
           aria-label={`${category.title} technologies`}
         >
@@ -67,9 +59,7 @@ export function SkillCard({ category, index, className = '' }: SkillCardProps) {
             <motion.li
               key={name}
               variants={prefersReducedMotion ? undefined : staggerItemVariants}
-              whileHover={prefersReducedMotion ? undefined : { y: -2, scale: 1.04 }}
-              transition={{ type: 'spring', stiffness: 400, damping: 22 }}
-              className="rounded-lg border border-slate-600/80 bg-slate-800/85 px-3.5 py-1.5 text-xs sm:text-sm font-medium text-slate-100 transition-colors duration-150 hover:border-sky-400/60 hover:bg-sky-400/15 hover:text-sky-300"
+              className="rounded-lg border border-cobalt/45 bg-surface px-3.5 py-1.5 text-xs font-medium text-frost transition-[border-color,background-color,color,transform] duration-250 [@media(hover:hover)]:hover:-translate-y-0.5 hover:border-azure hover:bg-azure hover:text-canvas sm:text-sm"
             >
               {name}
             </motion.li>

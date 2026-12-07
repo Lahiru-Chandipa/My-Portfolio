@@ -21,17 +21,17 @@ export function OptimizedImage({
 
   return (
     <div
-      className={`relative overflow-hidden bg-panel ${aspectClassName} ${className}`}
+      className={`relative overflow-hidden bg-surface ${aspectClassName} ${className}`}
     >
       {!isLoaded && !hasError && (
         <div
           aria-hidden="true"
-          className="absolute inset-0 animate-pulse bg-panel"
+          className="absolute inset-0 animate-pulse bg-surface"
         />
       )}
 
       {hasError ? (
-        <div className="flex h-full w-full flex-col items-center justify-center gap-2 p-6 text-center text-slate-500">
+        <div className="flex h-full w-full flex-col items-center justify-center gap-2 p-6 text-center text-ice">
           <ImageOff className="h-6 w-6 opacity-70" aria-hidden="true" />
           <span className="text-xs font-medium">Preview unavailable</span>
         </div>
@@ -43,8 +43,9 @@ export function OptimizedImage({
           decoding="async"
           onLoad={() => setIsLoaded(true)}
           onError={() => setHasError(true)}
-          className={`h-full w-full object-cover transition-opacity duration-300 ${isLoaded ? 'opacity-100' : 'opacity-0'
-            }`}
+          className={`h-full w-full object-cover transition-opacity duration-300 ${
+            isLoaded ? 'opacity-100' : 'opacity-0'
+          }`}
         />
       )}
     </div>

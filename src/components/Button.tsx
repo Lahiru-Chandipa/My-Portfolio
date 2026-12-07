@@ -10,31 +10,21 @@ interface BaseProps {
   className?: string;
 }
 
-type ButtonAsButton = BaseProps &
-  ButtonHTMLAttributes<HTMLButtonElement> & {
-    href?: undefined;
-  };
-
-type ButtonAsLink = BaseProps &
-  AnchorHTMLAttributes<HTMLAnchorElement> & {
-    href: string;
-  };
+type ButtonAsButton = BaseProps & ButtonHTMLAttributes<HTMLButtonElement> & { href?: undefined };
+type ButtonAsLink = BaseProps & AnchorHTMLAttributes<HTMLAnchorElement> & { href: string };
 
 export type ButtonProps = ButtonAsButton | ButtonAsLink;
 
-const variantClasses: Record<ButtonVariant, string> = {
-  primary:
-    'bg-sky-400 text-slate-950 font-semibold hover:bg-sky-300 hover:shadow-md hover:shadow-sky-500/20',
-  secondary:
-    'bg-transparent text-slate-100 border border-slate-500/80 hover:border-sky-400 hover:text-sky-300 hover:bg-sky-400/5 font-medium',
-  ghost:
-    'text-slate-300 hover:text-white hover:bg-sky-400/10 font-medium',
+const VARIANT_CLASSES: Record<ButtonVariant, string> = {
+  primary: 'bg-azure text-canvas font-semibold shadow-lg shadow-cobalt/25 hover:bg-ice hover:shadow-cobalt/35',
+  secondary: 'bg-card text-frost border border-cobalt/50 hover:border-azure hover:bg-cobalt/35 font-medium',
+  ghost: 'text-ice hover:text-frost hover:bg-card font-medium',
 };
 
-const sizeClasses: Record<ButtonSize, string> = {
-  sm: 'px-4 py-2 text-xs gap-2 rounded-md',
-  md: 'px-5 py-2.5 text-sm gap-2 rounded-md',
-  lg: 'px-7 py-3 text-sm sm:text-base gap-2.5 rounded-md',
+const SIZE_CLASSES: Record<ButtonSize, string> = {
+  sm: 'min-h-9 px-4 py-2 text-xs gap-2 rounded-lg',
+  md: 'min-h-11 px-5 py-2.5 text-sm gap-2 rounded-xl',
+  lg: 'min-h-12 px-7 py-3 text-sm sm:text-base gap-2.5 rounded-xl',
 };
 
 export function Button({
@@ -44,20 +34,22 @@ export function Button({
   className = '',
   ...props
 }: ButtonProps) {
-  const classes = `inline-flex items-center justify-center whitespace-nowrap transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] disabled:opacity-60 disabled:pointer-events-none cursor-pointer ${variantClasses[variant]} ${sizeClasses[size]} ${className}`;
+  const classes = `inline-flex items-center justify-center whitespace-nowrap transition-[background-color,border-color,color,box-shadow,transform] duration-250 ease-out [@media(hover:hover)]:hover:-translate-y-0.5 active:scale-[0.98] disabled:opacity-60 disabled:pointer-events-none cursor-pointer ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${className}`;
 
   if ('href' in props && props.href !== undefined) {
-    const { href, ...linkProps } = props;
     return (
-      <a href={href} className={classes} {...linkProps}>
+      <a href={props.href} className={classes} {...(props as AnchorHTMLAttributes<HTMLAnchorElement>)}>
         {children}
       </a>
     );
   }
 
-  const buttonProps = props as ButtonHTMLAttributes<HTMLButtonElement>;
   return (
-    <button type={buttonProps.type ?? 'button'} className={classes} {...buttonProps}>
+    <button
+      type={(props as ButtonHTMLAttributes<HTMLButtonElement>).type ?? 'button'}
+      className={classes}
+      {...(props as ButtonHTMLAttributes<HTMLButtonElement>)}
+    >
       {children}
     </button>
   );
