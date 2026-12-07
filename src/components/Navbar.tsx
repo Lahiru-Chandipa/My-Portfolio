@@ -9,7 +9,9 @@ import {
 import { Menu, X } from 'lucide-react';
 import { NAV_ITEMS } from '../data/navigation';
 import { personalInfo } from '../data/personalInfo';
+import { EASE_OUT_CUBIC, fadeDownVariants, staggerContainerVariants } from '../utils/motion';
 import { LogoMark } from './Logo';
+import { refreshHomeFromLogo } from './Preloader';
 
 interface NavbarProps {
   activeSection: string;
@@ -36,8 +38,7 @@ export function Navbar({ activeSection }: NavbarProps) {
 
   const handleLogoClick = (event: MouseEvent<HTMLAnchorElement>) => {
     event.preventDefault();
-    window.scrollTo(0, 0);
-    window.location.assign(`${window.location.pathname}${window.location.search}`);
+    refreshHomeFromLogo();
   };
 
   return (
@@ -94,7 +95,7 @@ export function Navbar({ activeSection }: NavbarProps) {
           aria-expanded={mobileOpen}
           aria-controls="mobile-navigation"
           aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-cobalt/50 bg-card text-frost transition-colors hover:border-azure hover:text-azure lg:hidden cursor-pointer"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-cobalt/50 bg-card text-frost transition-[border-color,color,transform] duration-200 hover:border-azure hover:text-azure active:scale-95 lg:hidden cursor-pointer"
         >
           {mobileOpen ? (
             <X className="h-5 w-5" aria-hidden="true" />
@@ -111,32 +112,36 @@ export function Navbar({ activeSection }: NavbarProps) {
             initial={prefersReducedMotion ? false : { opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={prefersReducedMotion ? undefined : { opacity: 0, height: 0 }}
-            transition={{ duration: 0.22 }}
+            transition={{ duration: 0.26, ease: EASE_OUT_CUBIC }}
             className="overflow-hidden border-b border-cobalt/35 bg-surface/95 backdrop-blur-xl lg:hidden"
           >
-            <nav
+            <motion.nav
               aria-label="Mobile navigation"
-              className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-4 sm:px-6"
+              variants={prefersReducedMotion ? undefined : staggerContainerVariants}
+              initial={prefersReducedMotion ? false : 'hidden'}
+              animate={prefersReducedMotion ? undefined : 'visible'}
+              className="mx-auto flex max-w-[1160px] flex-col gap-1 px-5 py-4 sm:px-6"
             >
               {NAV_ITEMS.map(({ id, label }) => {
                 const isActive = activeSection === id;
                 return (
-                  <a
+                  <motion.a
                     key={id}
                     href={`#${id}`}
+                    variants={prefersReducedMotion ? undefined : fadeDownVariants}
                     onClick={() => setMobileOpen(false)}
                     aria-current={isActive ? 'page' : undefined}
-                    className={`rounded-xl px-4 py-2.5 text-base font-bold transition-colors ${
+                    className={`rounded-xl px-4 py-2.5 text-base font-bold transition-colors duration-200 active:scale-[0.98] ${
                       isActive
                         ? 'bg-cobalt/30 text-azure'
                         : 'text-frost hover:bg-card hover:text-azure'
                     }`}
                   >
                     {label}
-                  </a>
+                  </motion.a>
                 );
               })}
-            </nav>
+            </motion.nav>
           </motion.div>
         )}
       </AnimatePresence>

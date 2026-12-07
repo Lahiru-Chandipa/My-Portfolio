@@ -34,7 +34,7 @@ export function Button({
   className = '',
   ...props
 }: ButtonProps) {
-  const classes = `inline-flex items-center justify-center whitespace-nowrap transition-[background-color,border-color,color,box-shadow,transform] duration-250 ease-out [@media(hover:hover)]:hover:-translate-y-0.5 active:scale-[0.98] disabled:opacity-60 disabled:pointer-events-none cursor-pointer ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${className}`;
+  const classes = `group inline-flex items-center justify-center whitespace-nowrap transition-[background-color,border-color,color,box-shadow,transform] duration-200 ease-out [@media(hover:hover)]:hover:-translate-y-0.5 active:scale-[0.97] disabled:opacity-60 disabled:pointer-events-none cursor-pointer ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${className}`;
 
   if ('href' in props && props.href !== undefined) {
     return (

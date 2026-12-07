@@ -1,3 +1,5 @@
+import { motion, useReducedMotion } from 'framer-motion';
+
 interface FilterTabsProps<T extends string> {
   options: readonly T[];
   selected: T;
@@ -13,6 +15,8 @@ export function FilterTabs<T extends string>({
   ariaLabel,
   className = '',
 }: FilterTabsProps<T>) {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
     <div role="tablist" aria-label={ariaLabel} className={`flex flex-wrap gap-2.5 ${className}`}>
       {options.map((option) => {
@@ -24,13 +28,20 @@ export function FilterTabs<T extends string>({
             role="tab"
             aria-selected={isSelected}
             onClick={() => onSelect(option)}
-            className={`rounded-xl px-4 py-2 text-xs sm:text-sm font-medium transition-[background-color,border-color,color,transform,box-shadow] duration-200 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer ${
+            className={`relative rounded-xl border px-4 py-2 text-xs sm:text-sm transition-[border-color,color,transform] duration-200 active:scale-[0.97] cursor-pointer ${
               isSelected
-                ? 'bg-azure font-semibold text-canvas shadow-md shadow-cobalt/30'
-                : 'border border-cobalt/45 bg-card text-ice hover:border-azure hover:text-frost'
+                ? 'border-azure font-semibold text-canvas'
+                : 'border-cobalt/45 bg-card font-medium text-ice [@media(hover:hover)]:hover:-translate-y-0.5 hover:border-azure hover:text-frost'
             }`}
           >
-            {option}
+            {isSelected && (
+              <motion.span
+                layoutId={prefersReducedMotion ? undefined : 'filter-tab-active-pill'}
+                transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                className="absolute inset-0 -z-0 rounded-[11px] bg-azure shadow-md shadow-cobalt/30"
+              />
+            )}
+            <span className="relative z-10">{option}</span>
           </button>
         );
       })}

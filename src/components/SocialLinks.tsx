@@ -1,6 +1,14 @@
 import type { SVGProps } from 'react';
-import { useSvgId } from '../hooks/useSvgId';
+import { motion, useReducedMotion } from 'framer-motion';
 import { personalInfo, type SocialLink } from '../data/personalInfo';
+import { useFinePointer } from '../hooks/useFinePointer';
+import { useSvgId } from '../hooks/useSvgId';
+import {
+  DURATION,
+  EASE_OUT_CUBIC,
+  staggerContainerVariants,
+  staggerItemVariants,
+} from '../utils/motion';
 
 type IconComponent = (props: SVGProps<SVGSVGElement>) => React.JSX.Element;
 
@@ -80,6 +88,8 @@ export const SOCIAL_ICONS: Record<SocialLink['id'], IconComponent> = {
 interface SocialIconLinksProps {
   variant?: 'circle' | 'square';
   includeEmail?: boolean;
+  stagger?: boolean;
+  staggerDelay?: number;
   className?: string;
 }
 
@@ -91,38 +101,75 @@ const iconSizeClasses: Record<NonNullable<SocialIconLinksProps['variant']>, stri
 export function SocialIconLinks({
   variant = 'circle',
   includeEmail = true,
+  stagger = false,
+  staggerDelay = 0,
   className = '',
 }: SocialIconLinksProps) {
+  const prefersReducedMotion = useReducedMotion();
+  const finePointer = useFinePointer();
+
+  const shouldStagger = stagger && !prefersReducedMotion;
   const linkClasses =
-    'inline-flex items-center justify-center rounded-full text-white transition-[color,transform] duration-250 ease-out [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:scale-105 hover:text-azure focus-visible:outline-2 focus-visible:outline-azure';
+    'inline-flex items-center justify-center rounded-full text-white transition-colors duration-200 hover:text-azure focus-visible:outline-2 focus-visible:outline-azure';
+
+  const interactionProps = prefersReducedMotion
+    ? {}
+    : {
+        whileHover: finePointer ? { y: -2, scale: 1.07 } : undefined,
+        whileTap: { scale: 0.94 },
+        transition: { duration: DURATION.button, ease: EASE_OUT_CUBIC },
+      };
+
+  const items = [
+    ...personalInfo.socials.map(({ id, label, url }) => {
+      const Icon = SOCIAL_ICONS[id];
+      return {
+        key: id,
+        href: url,
+        label,
+        external: true,
+        icon: <Icon className={iconSizeClasses[variant]} />,
+      };
+    }),
+    ...(includeEmail
+      ? [
+          {
+            key: 'email',
+            href: `mailto:${personalInfo.contact.email}`,
+            label: 'Send email',
+            external: false,
+            icon: <EmailSolidIcon className={iconSizeClasses[variant]} />,
+          },
+        ]
+      : []),
+  ];
 
   return (
-    <div className={`flex flex-wrap items-center gap-3.5 ${className}`}>
-      {personalInfo.socials.map(({ id, label, url }) => {
-        const Icon = SOCIAL_ICONS[id];
-        return (
-          <a
-            key={id}
-            href={url}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={label}
-            className={linkClasses}
-          >
-            <Icon className={iconSizeClasses[variant]} />
-          </a>
-        );
-      })}
-
-      {includeEmail && (
-        <a
-          href={`mailto:${personalInfo.contact.email}`}
-          aria-label="Send email"
+    <motion.div
+      {...(shouldStagger
+        ? {
+            variants: staggerContainerVariants,
+            initial: 'hidden',
+            animate: 'visible',
+            transition: { delayChildren: staggerDelay, staggerChildren: DURATION.stagger },
+          }
+        : {})}
+      className={`flex flex-wrap items-center gap-3.5 ${className}`}
+    >
+      {items.map(({ key, href, label, external, icon }) => (
+        <motion.a
+          key={key}
+          href={href}
+          target={external ? '_blank' : undefined}
+          rel={external ? 'noopener noreferrer' : undefined}
+          aria-label={label}
+          variants={shouldStagger ? staggerItemVariants : undefined}
+          {...interactionProps}
           className={linkClasses}
         >
-          <EmailSolidIcon className={iconSizeClasses[variant]} />
-        </a>
-      )}
-    </div>
+          {icon}
+        </motion.a>
+      ))}
+    </motion.div>
   );
 }
