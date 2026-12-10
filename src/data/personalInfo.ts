@@ -60,7 +60,7 @@ export const personalInfo: PersonalInfo = {
     fileName: 'Lahiru-Chandipa-CV.pdf',
   },
   contact: {
-    email: 'chandipalahiru07@gmail.com',
+    email: 'lahiruchandipa44@gmail.com',
     availabilityNote:
       'Open to full-stack development, AI/ML engineering, and technical collaborations.',
     formActionUrl: '',
